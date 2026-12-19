@@ -5,7 +5,7 @@ window.DADOS = {
     "Amanda"
   ],
   "inicio": "2026-07-09",
-  "pet": "🐼",
+  "pet": "🦊",
   "cor": 0,
   "rotulo": "dias juntinhos",
   "capa": "",
