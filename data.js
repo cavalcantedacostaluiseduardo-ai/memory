@@ -17,13 +17,6 @@ window.DADOS = {
       "emoji": "💋",
       "texto": "Conte aqui como foi!",
       "foto": ""
-    },
-    {
-      "data": "2024-03-10",
-      "titulo": "Primeiro passeio",
-      "emoji": "🍕",
-      "texto": "",
-      "foto": ""
     }
   ],
   "album": []
