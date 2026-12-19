@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nossa Retrospectiva 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff0f5;--card:#fff;--ink:#4a2338;--soft:#9b6b82;--pink:#ff7eb6;--pink2:#ffc2dc;--acc:#b983ff;--shadow:0 8px 24px rgba(255,126,182,.25);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1422;--card:#3a1e30;--ink:#ffe6f1;--soft:#d9a6c0;--pink2:#6b2d50;--shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1422;--card:#3a1e30;--ink:#ffe6f1;--soft:#d9a6c0;--pink2:#6b2d50;--shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Quicksand","Nunito","Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-40px;animation:up linear infinite;opacity:.7}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes beat{50%{transform:scale(1.3)}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px;border:3px dashed var(--pink2)}
+.hero{text-align:center}
+.pets{font-size:56px;display:flex;justify-content:center;align-items:center;gap:6px}
+.pets .h{font-size:34px;animation:beat 1.2s infinite}
+.names{font-size:22px;font-weight:800;color:var(--pink);margin:4px 0}
+.big{font-size:64px;font-weight:900;line-height:1;background:linear-gradient(90deg,var(--pink),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--soft);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.chip{background:var(--pink2);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px}
+h2{margin:0 0 12px;font-size:20px}
+button{font:inherit;font-weight:800;border:0;border-radius:99px;padding:12px 18px;background:linear-gradient(90deg,var(--pink),var(--acc));color:#fff;cursor:pointer;box-shadow:var(--shadow)}
+button.ghost{background:var(--pink2);color:var(--ink);box-shadow:none;padding:6px 12px;font-size:13px}
+.cover{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--pink);margin:0 auto 8px;display:block}
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;border-left:3px dotted var(--pink)}
+.m{position:relative;background:var(--bg);border-radius:18px;padding:12px;margin-bottom:12px}
+.m:before{content:"💗";position:absolute;left:-26px;top:10px;font-size:16px}
+.m b{display:block}.m small{color:var(--soft);font-weight:700}
+.ph{width:100%;border-radius:16px;margin-top:8px;display:block}
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ms div{background:var(--bg);border-radius:16px;padding:10px;text-align:center;font-weight:700}
+.ms div.done{background:var(--pink2)}.ms small{display:block;color:var(--soft);font-weight:600}
+.al{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.al img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:3px solid var(--pink2);cursor:pointer;display:block}
+.top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.empty{color:var(--soft);text-align:center;grid-column:1/-1}
+#lbx,#story{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+#lbx{z-index:60;background:rgba(30,10,25,.93)}
+#lbx img{max-width:100%;max-height:74vh;border-radius:18px}
+#lbx p{color:#fff;margin:10px 0;font-weight:700;text-align:center}
+#story{z-index:50;background:linear-gradient(160deg,#ff9ccb,#b983ff);text-align:center;color:#fff}
+#story .em{font-size:88px;animation:beat 1.4s infinite}
+#story h3{font-size:28px;margin:12px 0}
+#story p{font-size:20px;max-width:420px;margin:0}
+#story .nav{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;gap:10px}
+#story .nav button{background:rgba(255,255,255,.3);box-shadow:none}
+#story .dots{position:absolute;top:calc(14px + env(safe-area-inset-top));display:flex;gap:5px}
+#story .dots i{width:22px;height:5px;border-radius:9px;background:rgba(255,255,255,.4)}
+#story .dots i.on{background:#fff}
+#story .close{position:absolute;right:14px;top:calc(24px + env(safe-area-inset-top))}
+.sl{max-width:260px;max-height:34vh;border-radius:20px;margin-top:14px;border:4px solid #fff;object-fit:cover}
+.col{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.col img{width:110px;height:110px;object-fit:cover;border-radius:16px;border:3px solid #fff}
+
+#ed{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;display:none;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+#ed .in{max-width:560px;margin:0 auto}
+.edh{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+#ed input,#ed textarea{width:100%;padding:10px 12px;border-radius:14px;border:2px solid var(--pink2);background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}
+#ed label{display:block;color:var(--soft);font-weight:700;margin:6px 0 4px}
+.row{display:flex;gap:8px}
+.emojis{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.emojis button{padding:6px 10px;font-size:20px;background:var(--bg);box-shadow:none;border:2px solid var(--pink2);color:var(--ink)}
+.emojis button.on{border-color:var(--pink);background:var(--pink2)}
+.savebar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px dashed var(--pink2);text-align:center}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:8px 10px;margin-top:8px}
+.item small{color:var(--soft)}
+.al .w{position:relative}.al .w button{position:absolute;right:4px;top:4px;padding:2px 8px;font-size:12px;background:rgba(0,0,0,.5);box-shadow:none;color:#fff}
+.help{font-size:14px;color:var(--soft);line-height:1.5}
+.err{color:#e5484d;font-weight:700}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main>
+  <div class="top"><button class="ghost" id="theme">🌙 Tema</button> <button class="ghost" id="edbtn" style="margin-left:6px">✏️ Editar</button></div>
+  <section class="card hero" id="hero"></section>
+  <section class="card"><button style="width:100%" id="play">🎬 Ver nossa retrospectiva</button></section>
+  <section class="card"><h2>🎀 Marcos do amor</h2><div class="ms" id="ms"></div></section>
+  <section class="card"><h2>🖼️ Nosso álbum</h2><div class="al" id="al"></div></section>
+  <section class="card"><h2>🌸 Nossa linha do tempo</h2><div class="tl" id="tl"></div></section>
+</main>
+
+
+<div id="ed"><div class="in">
+  <div class="edh"><b style="font-size:20px">✏️ Editar o site</b><span><button class="ghost" id="lo">Sair</button> <button class="ghost" id="edx">Fechar</button></span></div>
+
+  <section class="card" id="login">
+    <h2>🔑 Entrar para editar</h2>
+    <label>Repositório (usuario/nome-do-repositorio)</label>
+    <input id="lg_repo" placeholder="usuario/nossa-retrospectiva" autocapitalize="off" autocorrect="off">
+    <label>Código de acesso (token)</label>
+    <input id="lg_tok" type="password" placeholder="github_pat_..." autocapitalize="off" autocorrect="off">
+    <button id="lg" style="width:100%">Entrar 💖</button>
+    <p class="help" id="lg_msg">Peça o código para quem criou o site. Ele fica guardado só neste aparelho.</p>
+  </section>
+
+  <div id="panel" style="display:none">
+    <section class="card"><h2>👫 Casal</h2>
+      <div class="row"><input id="e_n0" placeholder="Seu nome"><input id="e_n1" placeholder="Nome dela"></div>
+      <label>Início do namoro</label><input id="e_ini" type="date">
+      <label>Bichinho</label><div class="emojis" id="e_pets"></div>
+      <label>Cor</label><div class="emojis" id="e_cols"></div>
+      <label>Texto do contador</label><input id="e_rot" placeholder="dias juntinhos">
+      <label>Frase do último slide</label><input id="e_msg" placeholder="E a nossa história continua... 💖">
+      <label>Foto do casal</label><input id="e_capa" type="file" accept="image/*">
+      <button class="ghost" id="e_capax">Remover foto do casal</button>
+    </section>
+
+    <section class="card"><h2 id="e_mh">📸 Nova memória</h2>
+      <div class="row"><input id="e_md" type="date"><input id="e_me" placeholder="Emoji 💋" style="max-width:110px"></div>
+      <input id="e_mt" placeholder="Título (ex: Nosso primeiro beijo)">
+      <textarea id="e_mx" rows="2" placeholder="Conte como foi..."></textarea>
+      <label>Foto (opcional)</label><input id="e_mf" type="file" accept="image/*">
+      <button id="e_madd" style="width:100%">Guardar memória 💌</button>
+      <div id="e_ml"></div>
+    </section>
+
+    <section class="card"><h2>🖼️ Álbum</h2>
+      <input id="e_af" type="file" accept="image/*" multiple>
+      <input id="e_ac" placeholder="Legenda (opcional)">
+      <button id="e_aadd" style="width:100%">Adicionar fotos 📸</button>
+      <div class="al" id="e_al" style="margin-top:12px"></div>
+    </section>
+  </div>
+  <div class="savebar"><div class="sub" id="edst" style="margin-bottom:6px"></div><button id="save" style="display:none">💾 Salvar no site</button></div>
+</div></div>
+
+<div id="lbx"><img id="lbi" alt=""><p id="lbc"></p><div><button class="ghost" id="lbp">←</button> <button class="ghost" id="lbn">→</button> <button class="ghost" id="lbcl">Fechar</button></div></div>
+
+<div id="story">
+  <div class="dots" id="dots"></div>
+  <button class="close ghost" id="close">✕</button>
+  <div class="em" id="se"></div><h3 id="st"></h3><p id="sp"></p>
+  <img class="sl" id="si" alt="" style="display:none"><div class="col" id="scol"></div>
+  <div class="nav"><button id="prev">←</button><button id="next">Próximo →</button></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+var D=window.DADOS||{},PEND={},REM=[],SHA=null,dirty=false,editI=null,GH={o:"",r:"",t:""},DAYS=0,NEXT=0;
+var COLS=[["#ff7eb6","#b983ff"],["#ff8a65","#ffb74d"],["#4fc3f7","#7986cb"],["#66bb6a","#26c6da"],["#ba68c8","#f06292"]];
+var GOALS=[100,200,300,365,500,730,1000,1095,1500,2000,3000];
+var PETS=["🐼","🐰","🐱","🐻","🦊","🐶","🐨","🐧","🦄","🐹"];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
+function norm(){D.nomes=D.nomes||["",""];D.memorias=D.memorias||[];D.album=D.album||[];if(!D.inicio){var t=new Date();D.inicio=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2)}}
+norm();
+function pet(){return D.pet||"🐼"}
+function src(p){return p&&PEND[p]?PEND[p].url:p}
+function pd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function fmt(s){return pd(s).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})}
+function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function months(){var s=pd(D.inicio),t=today(),m=(t.getFullYear()-s.getFullYear())*12+t.getMonth()-s.getMonth();if(t.getDate()<s.getDate())m--;return Math.max(m,0)}
+function addDays(n){var d=pd(D.inicio);d.setDate(d.getDate()+n);return d.toLocaleDateString("pt-BR")}
+function im(s,cls){return s?'<img class="'+cls+'" src="'+esc(s)+'" alt="" onerror="this.style.display=\'none\'">':""}
+
+(function(){var h=$("hearts"),e=["💗","💖","🌸",pet(),"✨","💕","🎀"];for(var i=0;i<16;i++){var s=document.createElement("span");s.textContent=e[i%e.length];s.style.left=Math.random()*100+"%";s.style.fontSize=(14+Math.random()*22)+"px";s.style.animationDuration=(9+Math.random()*10)+"s";s.style.animationDelay=(-Math.random()*14)+"s";h.appendChild(s)}})();
+
+function draw(){
+  var P=pet(),N=D.nomes,c=COLS[D.cor||0]||COLS[0],st=document.documentElement.style;
+  st.setProperty("--pink",c[0]);st.setProperty("--acc",c[1]);document.title="Nossa Retrospectiva "+P;
+  DAYS=Math.max(0,Math.round((today()-pd(D.inicio))/864e5));
+  NEXT=GOALS.filter(function(x){return x>DAYS})[0];
+  $("hero").innerHTML=im(src(D.capa),"cover")+'<div class="pets">'+P+'<span class="h">💗</span>'+P+'</div><div class="names">'+esc(N[0])+' &amp; '+esc(N[1])+'</div><div class="big">'+DAYS+'</div><div class="sub">'+esc(D.rotulo||"dias juntinhos")+'</div><div class="chips"><span class="chip">🗓️ desde '+fmt(D.inicio)+'</span><span class="chip">🌷 '+months()+' meses</span>'+(NEXT?'<span class="chip">🎯 faltam '+(NEXT-DAYS)+' p/ '+NEXT+' dias</span>':'')+'</div>';
+  $("ms").innerHTML=GOALS.slice(0,8).map(function(x){return '<div class="'+(DAYS>=x?"done":"")+'">'+(DAYS>=x?"🏆":"🔒")+' '+x+' dias<small>'+addDays(x)+'</small></div>'}).join("");
+  var M=D.memorias.slice().sort(function(a,b){return a.data<b.data?1:-1});
+  $("tl").innerHTML=M.length?M.map(function(m){return '<div class="m"><small>'+fmt(m.data)+'</small><b>'+esc(m.emoji||"💗")+' '+esc(m.titulo)+'</b>'+(m.texto?'<div>'+esc(m.texto)+'</div>':'')+im(src(m.foto),"ph")+'</div>'}).join(""):'<div class="empty">Nenhuma memória ainda '+P+'</div>';
+  $("al").innerHTML=D.album.length?D.album.map(function(x,i){return '<img src="'+esc(src(x.foto))+'" data-v="'+i+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">'}).join(""):'<div class="empty">Nenhuma foto ainda '+P+'</div>';
+}
+draw();
+
+/* ---------- álbum em tela cheia ---------- */
+var vi=0;
+function openV(i){if(!D.album.length)return;vi=(i+D.album.length)%D.album.length;var x=D.album[vi];$("lbi").src=src(x.foto);$("lbc").textContent=x.legenda||"";$("lbx").style.display="flex"}
+$("al").onclick=function(e){var v=e.target.getAttribute("data-v");if(v!==null)openV(+v)};
+$("lbp").onclick=function(){openV(vi-1)};$("lbn").onclick=function(){openV(vi+1)};$("lbcl").onclick=function(){$("lbx").style.display="none"};
+$("theme").onclick=function(){var r=document.documentElement,c=r.getAttribute("data-theme"),dark=c?c==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.setAttribute("data-theme",dark?"light":"dark")};
+
+/* ---------- retrospectiva ---------- */
+var SL=[],si=0;
+function build(){
+  var P=pet(),N=D.nomes,L=D.memorias.slice().sort(function(a,b){return a.data>b.data?1:-1});
+  SL=[{e:P+"💗"+P,t:esc(N[0])+" &amp; "+esc(N[1]),p:"Preparamos a retrospectiva da nossa história ✨",i:src(D.capa)},
+      {e:"🗓️",t:DAYS+" dias",p:"de carinho, risadas e abraços desde "+fmt(D.inicio)+"."},
+      {e:"🌷",t:months()+" meses",p:"e cada um deles valeu muito a pena."}];
+  if(L.length){
+    SL.push({e:L[0].emoji||"💗",t:"Tudo começou...",p:esc(L[0].titulo)+" — "+fmt(L[0].data),i:src(L[0].foto)});
+    SL.push({e:"📸",t:L.length+(L.length>1?" memórias":" memória"),p:"guardadas com amor no nosso cantinho."});
+    if(L.length>1){var u=L[L.length-1];SL.push({e:u.emoji||"💗",t:"Mais recente",p:esc(u.titulo)+" — "+fmt(u.data),i:src(u.foto)})}
+  }
+  if(D.album.length)SL.push({e:"🖼️",t:"Nosso álbum",p:D.album.length+(D.album.length>1?" fotos":" foto")+" guardadas com carinho.",g:D.album.slice(0,4).map(function(x){return src(x.foto)})});
+  if(NEXT)SL.push({e:"🎯",t:"Próxima meta",p:"Faltam "+(NEXT-DAYS)+" dias para completarmos "+NEXT+" dias juntos!"});
+  SL.push({e:"💍"+P+"💞",t:"Eu amo você",p:esc(D.mensagem||"E a nossa história continua... 💖")});
+}
+function show(){var s=SL[si],x=$("si");$("se").textContent=s.e;$("st").innerHTML=s.t;$("sp").innerHTML=s.p;
+  if(s.i){x.src=s.i;x.style.display="block"}else x.style.display="none";
+  $("scol").innerHTML=(s.g||[]).map(function(p){return '<img src="'+esc(p)+'" alt="" onerror="this.style.display=\'none\'">'}).join("");
+  $("dots").innerHTML=SL.map(function(_,i){return '<i class="'+(i<=si?"on":"")+'"></i>'}).join("");
+  $("next").textContent=si===SL.length-1?"Fechar 💗":"Próximo →"}
+$("play").onclick=function(){build();si=0;$("story").style.display="flex";show()};
+$("next").onclick=function(){if(si>=SL.length-1){$("story").style.display="none";return}si++;show()};
+$("prev").onclick=function(){if(si>0){si--;show()}};
+$("close").onclick=function(){$("story").style.display="none"};
+
+/* ================= EDITOR (salva no GitHub) ================= */
+function mark(){dirty=true;$("edst").textContent="● alterações não salvas";$("save").style.display="inline-block"}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+GH.t},opt.headers||{});opt.cache="no-store";return fetch("https://api.github.com/repos/"+GH.o+"/"+GH.r+path,opt)}
+async function getFile(p){var r=await api("/contents/"+p+"?t="+Date.now());if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return r.json()}
+function b64utf(t){return btoa(unescape(encodeURIComponent(t)))}
+function fromB64(b){return decodeURIComponent(escape(atob(b.replace(/\n/g,""))))}
+function setRepo(rp){var a=rp.split("/");GH.o=a[0]||"";GH.r=a[1]||""}
+function autoRepo(){var h=location.hostname;if(/\.github\.io$/.test(h))return h.split(".")[0]+"/"+(location.pathname.split("/")[1]||h);return ""}
+
+async function syncLatest(){
+  var f=await getFile("data.js");
+  if(f){SHA=f.sha;var w={};new Function("window",fromB64(f.content))(w);if(w.DADOS){D=w.DADOS;norm();draw()}}
+}
+async function enter(){
+  $("login").style.display="none";$("panel").style.display="block";$("edst").textContent="Carregando…";
+  try{await syncLatest();$("edst").textContent=dirty?"● alterações não salvas":"";fillEd()}
+  catch(e){ls("gh_tok",null);GH.t="";$("panel").style.display="none";$("login").style.display="block";$("lg_msg").className="err";$("lg_msg").textContent="Não consegui entrar ("+e.message+"). Confira o código de acesso.";$("edst").textContent=""}
+}
+$("edbtn").onclick=function(){
+  $("ed").style.display="block";GH.t=ls("gh_tok")||"";var rp=ls("gh_repo")||autoRepo();$("lg_repo").value=rp;
+  if(GH.t&&rp){setRepo(rp);enter()}else{$("login").style.display="block";$("panel").style.display="none"}
+};
+$("edx").onclick=function(){if(dirty&&!confirm("Você tem alterações não salvas. Fechar mesmo assim?"))return;$("ed").style.display="none"};
+$("lo").onclick=function(){ls("gh_tok",null);GH.t="";$("panel").style.display="none";$("login").style.display="block";$("save").style.display="none"};
+$("lg").onclick=async function(){
+  var rp=$("lg_repo").value.trim().replace(/^https?:\/\/github\.com\//,""),tok=$("lg_tok").value.trim(),m=$("lg_msg");
+  m.className="help";
+  if(!/^[^\/\s]+\/[^\/\s]+$/.test(rp)||!tok){m.className="err";m.textContent="Preencha o repositório (usuario/nome) e o código.";return}
+  setRepo(rp);GH.t=tok;m.textContent="Verificando…";
+  try{var r=await api("");if(!r.ok)throw new Error(r.status);var j=await r.json();
+    if(!j.permissions||!j.permissions.push)throw new Error("sem permissão de escrita");
+    ls("gh_tok",tok);ls("gh_repo",rp);$("lg_tok").value="";enter()}
+  catch(e){m.className="err";m.textContent="Não deu certo: "+e.message+". Confira o código e o nome do repositório."}
+};
+
+/* --- fotos --- */
+function shrink(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){var k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.82))};i.onerror=rej;i.src=u})}
+async function addPhoto(f){var url=await shrink(f),p="fotos/"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+".jpg";PEND[p]={url:url,b64:url.split(",")[1],done:false};return p}
+function dropPhoto(p){if(!p)return;if(PEND[p]&&!PEND[p].done){delete PEND[p]}else if(p.indexOf("fotos/")===0)REM.push(p)}
+
+/* --- painel --- */
+function fillEd(){
+  $("e_n0").value=D.nomes[0]||"";$("e_n1").value=D.nomes[1]||"";$("e_ini").value=D.inicio||"";$("e_rot").value=D.rotulo||"";$("e_msg").value=D.mensagem||"";
+  fillPets();fillMem();fillAlb();
+}
+function fillPets(){
+  $("e_pets").innerHTML=PETS.map(function(e){return '<button class="'+(e===pet()?"on":"")+'" data-p="'+e+'">'+e+'</button>'}).join("");
+  $("e_cols").innerHTML=COLS.map(function(c,i){return '<button class="'+(i===(D.cor||0)?"on":"")+'" data-c="'+i+'" style="background:linear-gradient(90deg,'+c[0]+','+c[1]+');color:#fff;width:46px">●</button>'}).join("");
+}
+$("e_pets").onclick=function(e){var p=e.target.getAttribute("data-p");if(p){D.pet=p;mark();fillPets();draw()}};
+$("e_cols").onclick=function(e){var c=e.target.getAttribute("data-c");if(c!==null){D.cor=+c;mark();fillPets();draw()}};
+$("e_n0").oninput=function(){D.nomes[0]=this.value;mark();draw()};
+$("e_n1").oninput=function(){D.nomes[1]=this.value;mark();draw()};
+$("e_ini").onchange=function(){if(this.value){D.inicio=this.value;mark();draw()}};
+$("e_rot").oninput=function(){D.rotulo=this.value;mark();draw()};
+$("e_msg").oninput=function(){D.mensagem=this.value;mark()};
+$("e_capa").onchange=async function(){var f=this.files[0];if(!f)return;try{dropPhoto(D.capa);D.capa=await addPhoto(f);mark();draw()}catch(e){$("edst").textContent="Não consegui ler essa foto 😢"}this.value=""};
+$("e_capax").onclick=function(){if(D.capa){dropPhoto(D.capa);D.capa="";mark();draw()}};
+
+function fillMem(){
+  var L=D.memorias.map(function(m,i){return{m:m,i:i}}).sort(function(a,b){return a.m.data<b.m.data?1:-1});
+  $("e_ml").innerHTML=L.map(function(x){return '<div class="item"><span>'+esc(x.m.emoji||"💗")+' '+esc(x.m.titulo)+'<br><small>'+fmt(x.m.data)+(x.m.foto?' · 📷':'')+'</small></span><span><button class="ghost" data-me="'+x.i+'">✏️</button> <button class="ghost" data-md="'+x.i+'">✕</button></span></div>'}).join("");
+  $("e_mh").textContent=editI===null?"📸 Nova memória":"✏️ Editando memória";
+  $("e_madd").textContent=editI===null?"Guardar memória 💌":"Salvar alterações 💾";
+}
+function clearMem(){editI=null;$("e_md").value="";$("e_me").value="";$("e_mt").value="";$("e_mx").value="";$("e_mf").value="";fillMem()}
+$("e_ml").onclick=function(e){
+  var ed=e.target.getAttribute("data-me"),dl=e.target.getAttribute("data-md");
+  if(ed!==null){var m=D.memorias[+ed];editI=+ed;$("e_md").value=m.data;$("e_me").value=m.emoji||"";$("e_mt").value=m.titulo;$("e_mx").value=m.texto||"";fillMem();$("e_mt").scrollIntoView({behavior:"smooth",block:"center"})}
+  if(dl!==null&&confirm("Apagar essa memória?")){dropPhoto(D.memorias[+dl].foto);D.memorias.splice(+dl,1);if(editI!==null)editI=null;mark();fillMem();draw()}
+};
+$("e_madd").onclick=async function(){
+  var d=$("e_md").value,t=$("e_mt").value.trim(),b=this;
+  if(!d||!t){b.textContent="Preencha data e título 💗";setTimeout(fillMem,1800);return}
+  var m={data:d,titulo:t,emoji:$("e_me").value.trim()||"💗",texto:$("e_mx").value.trim(),foto:editI!==null?(D.memorias[editI].foto||""):""},f=$("e_mf").files[0];
+  try{if(f){if(m.foto)dropPhoto(m.foto);m.foto=await addPhoto(f)}}catch(e){b.textContent="Não consegui ler a foto 😢";setTimeout(fillMem,1800);return}
+  if(editI!==null)D.memorias[editI]=m;else D.memorias.push(m);
+  mark();clearMem();draw();
+};
+
+function fillAlb(){
+  $("e_al").innerHTML=D.album.length?D.album.map(function(x,i){return '<div class="w"><img src="'+esc(src(x.foto))+'" alt="" onerror="this.style.display=\'none\'"><button data-ad="'+i+'">✕</button></div>'}).join(""):'<div class="empty">Nenhuma foto ainda</div>';
+}
+$("e_al").onclick=function(e){var i=e.target.getAttribute("data-ad");if(i!==null&&confirm("Tirar essa foto do álbum?")){dropPhoto(D.album[+i].foto);D.album.splice(+i,1);mark();fillAlb();draw()}};
+$("e_aadd").onclick=async function(){
+  var fs=$("e_af").files,b=this;if(!fs.length)return;
+  try{for(var i=0;i<fs.length;i++){b.textContent="Preparando "+(i+1)+"/"+fs.length+" 📸";D.album.push({foto:await addPhoto(fs[i]),legenda:$("e_ac").value.trim()})}
+    $("e_af").value="";$("e_ac").value="";mark();fillAlb();draw()}catch(e){$("edst").textContent="Não consegui ler uma das fotos 😢"}
+  b.textContent="Adicionar fotos 📸"
+};
+
+/* --- salvar --- */
+function used(){return[D.capa].concat(D.memorias.map(function(m){return m.foto}),D.album.map(function(a){return a.foto})).filter(Boolean)}
+function dump(){return"// Gerado pelo editor do site. Também pode ser editado à mão.\nwindow.DADOS = "+JSON.stringify(D,null,2)+";\n"}
+$("save").onclick=async function(){
+  var b=this,st=$("edst");b.disabled=true;
+  try{
+    st.textContent="Verificando…";
+    var cur=await getFile("data.js");
+    if(cur&&SHA&&cur.sha!==SHA){st.className="err";st.textContent="⚠️ Alguém salvou antes de você. Recarregue a página e refaça as mudanças.";b.disabled=false;return}
+    st.className="sub";
+    var u=used(),keys=Object.keys(PEND).filter(function(p){return !PEND[p].done&&u.indexOf(p)>-1}),i,r;
+    for(i=0;i<keys.length;i++){st.textContent="Enviando foto "+(i+1)+"/"+keys.length+"…";
+      r=await api("/contents/"+keys[i],{method:"PUT",body:JSON.stringify({message:"Adiciona foto",content:PEND[keys[i]].b64})});
+      if(!r.ok)throw new Error("foto "+r.status);PEND[keys[i]].done=true}
+    st.textContent="Salvando dados…";
+    var body={message:"Atualiza o site",content:b64utf(dump())};if(cur)body.sha=cur.sha;
+    r=await api("/contents/data.js",{method:"PUT",body:JSON.stringify(body)});
+    if(!r.ok)throw new Error("dados "+r.status);
+    SHA=(await r.json()).content.sha;
+    var rm=REM.filter(function(p,k){return u.indexOf(p)<0&&REM.indexOf(p)===k});
+    for(i=0;i<rm.length;i++){try{var f=await getFile(rm[i]);if(f)await api("/contents/"+rm[i],{method:"DELETE",body:JSON.stringify({message:"Remove foto",sha:f.sha})})}catch(e){}}
+    REM=[];dirty=false;b.style.display="none";st.textContent="✅ Salvo! O site atualiza para todo mundo em cerca de 1 minuto."
+  }catch(e){st.className="err";st.textContent="❌ Não deu certo ("+e.message+"). Erro 401/403: o código de acesso não tem permissão."}
+  b.disabled=false
+};
+if(ls("gh_tok")&&(ls("gh_repo")||autoRepo())){GH.t=ls("gh_tok");setRepo(ls("gh_repo")||autoRepo());syncLatest().catch(function(){})}
+</script>
+</body>
+</html>

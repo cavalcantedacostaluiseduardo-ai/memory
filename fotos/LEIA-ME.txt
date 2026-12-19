@@ -1,0 +1,2 @@
+Coloque aqui as fotos do casal (.jpg). Depois referencie em data.js, ex: "fotos/01.jpg".
+Dica: reduza o tamanho antes (veja o README.md).
